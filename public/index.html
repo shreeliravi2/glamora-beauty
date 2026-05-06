@@ -1,0 +1,842 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GLAMORA BEAUTY</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#efe6dc;
+color:#3e3127;
+}
+
+.announcement{
+background:#8b6b52;
+color:white;
+text-align:center;
+padding:12px;
+font-size:14px;
+letter-spacing:1px;
+}
+
+header{
+position:sticky;
+top:0;
+background:#efe6dc;
+z-index:1000;
+border-bottom:1px solid #dbcfc3;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+}
+
+.logo{
+font-size:36px;
+font-family:'Cormorant Garamond',serif;
+letter-spacing:8px;
+color:#7a5c43;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#3e3127;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#b08d57;
+}
+
+.cart-btn{
+background:#7a5c43;
+color:white;
+padding:12px 24px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+padding:80px;
+gap:60px;
+align-items:center;
+}
+
+.hero h1{
+font-size:72px;
+line-height:1.1;
+font-family:'Cormorant Garamond',serif;
+}
+
+.hero p{
+margin-top:20px;
+font-size:18px;
+color:#6d5b4f;
+}
+
+.hero button{
+margin-top:30px;
+padding:16px 35px;
+border:none;
+background:#7a5c43;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+.hero img{
+width:100%;
+border-radius:25px;
+}
+
+.section-title{
+text-align:center;
+font-size:50px;
+margin:60px 0;
+font-family:'Cormorant Garamond',serif;
+}
+
+.categories{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+padding:0 20px 40px;
+}
+
+.categories button{
+padding:12px 24px;
+border:none;
+border-radius:30px;
+background:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.categories button:hover{
+background:#7a5c43;
+color:white;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+padding:0 60px 80px;
+}
+
+.card{
+background:white;
+border-radius:22px;
+overflow:hidden;
+box-shadow:0 4px 18px rgba(0,0,0,0.08);
+transition:0.3s;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.wishlist{
+position:absolute;
+top:15px;
+right:15px;
+background:white;
+width:40px;
+height:40px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+font-size:18px;
+}
+
+.card h3{
+padding:20px 20px 5px;
+}
+
+.card p{
+padding:0 20px 15px;
+color:#b08d57;
+}
+
+.card button{
+margin:0 20px 20px;
+width:calc(100% - 40px);
+padding:14px;
+border:none;
+background:#7a5c43;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+.cart-sidebar{
+position:fixed;
+top:0;
+right:-450px;
+width:400px;
+height:100vh;
+background:white;
+padding:30px;
+box-shadow:-4px 0 20px rgba(0,0,0,0.1);
+transition:0.4s;
+overflow-y:auto;
+z-index:2000;
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:30px;
+}
+
+.cart-item{
+display:flex;
+gap:15px;
+margin-bottom:20px;
+}
+
+.cart-item img{
+width:80px;
+height:80px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.checkout-btn{
+width:100%;
+padding:16px;
+background:#7a5c43;
+border:none;
+color:white;
+border-radius:10px;
+margin-top:20px;
+cursor:pointer;
+}
+
+.shipping,
+.signin,
+.payment{
+padding:80px 20px;
+display:flex;
+justify-content:center;
+}
+
+.shipping-box,
+.signin-box,
+.payment-box{
+background:white;
+padding:50px;
+border-radius:25px;
+width:900px;
+box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+.signin-box{
+width:420px;
+}
+
+.shipping h2,
+.signin h2,
+.payment h2{
+font-size:42px;
+margin-bottom:30px;
+font-family:'Cormorant Garamond',serif;
+text-align:center;
+}
+
+.shipping-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.shipping input,
+.shipping select,
+.payment input,
+.signin input{
+padding:16px;
+border:1px solid #ddd;
+border-radius:10px;
+background:#faf7f2;
+width:100%;
+}
+
+.shipping button,
+.payment button,
+.signin button{
+margin-top:25px;
+padding:16px;
+width:100%;
+border:none;
+background:#7a5c43;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+.payment-methods{
+display:flex;
+gap:20px;
+margin-bottom:30px;
+}
+
+.payment-methods button{
+flex:1;
+padding:16px;
+border:none;
+background:#efe6dc;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+}
+
+.upi-box{
+text-align:center;
+}
+
+.upi-box h3{
+margin-bottom:20px;
+font-size:28px;
+font-family:'Cormorant Garamond',serif;
+}
+
+.upi-example{
+margin-top:10px;
+font-size:14px;
+color:#777;
+}
+
+.qr-image{
+margin-top:25px;
+width:220px;
+border-radius:20px;
+}
+
+footer{
+background:#7a5c43;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:60px;
+}
+
+@media(max-width:900px){
+
+.hero{
+grid-template-columns:1fr;
+padding:40px;
+}
+
+.navbar{
+flex-direction:column;
+gap:20px;
+}
+
+.products{
+padding:20px;
+}
+
+.shipping-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="announcement">
+FREE SHIPPING ON ORDERS ABOVE ₹1999 ✨
+</div>
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+GLAMORA
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="#" onclick="filterProducts('all')">All</a></li>
+<li><a href="#" onclick="filterProducts('makeup')">Makeup</a></li>
+<li><a href="#" onclick="filterProducts('skincare')">Skincare</a></li>
+<li><a href="#" onclick="filterProducts('haircare')">Haircare</a></li>
+<li><a href="#" onclick="filterProducts('fragrance')">Fragrance</a></li>
+<li><a href="#" onclick="filterProducts('bath')">Bath & Body</a></li>
+
+</ul>
+
+</nav>
+
+<button class="cart-btn" onclick="openCart()">
+🛍 Cart (<span id="cart-count">0</span>)
+</button>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>
+Luxury Beauty
+For Everyday Glow
+</h1>
+
+<p>
+Minimal beauty essentials crafted with elegance and timeless charm.
+</p>
+
+<button>
+Explore Collection
+</button>
+
+</div>
+
+<div>
+
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200">
+
+</div>
+
+</section>
+
+<h2 class="section-title">
+Trending Products
+</h2>
+
+<div class="categories">
+
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('makeup')">Makeup</button>
+<button onclick="filterProducts('skincare')">Skincare</button>
+<button onclick="filterProducts('haircare')">Haircare</button>
+<button onclick="filterProducts('fragrance')">Fragrance</button>
+<button onclick="filterProducts('bath')">Bath & Body</button>
+
+</div>
+
+<section class="products" id="products"></section>
+
+<div class="cart-sidebar" id="cart-sidebar">
+
+<div class="cart-header">
+
+<h2>Your Bag</h2>
+
+<button onclick="closeCart()">✕</button>
+
+</div>
+
+<div id="cart-items"></div>
+
+<h3>
+Total: ₹<span id="cart-total">0</span>
+</h3>
+
+<button class="checkout-btn">
+Checkout
+</button>
+
+</div>
+
+<section class="shipping">
+
+<div class="shipping-box">
+
+<h2>
+Shipping Address
+</h2>
+
+<div class="shipping-grid">
+
+<input type="text" placeholder="First Name">
+<input type="text" placeholder="Last Name">
+
+<input type="email" placeholder="Email">
+<input type="text" placeholder="Phone Number">
+
+<input type="text" placeholder="Address Line 1">
+<input type="text" placeholder="Address Line 2">
+
+<input type="text" placeholder="City">
+<input type="text" placeholder="State">
+
+<input type="text" placeholder="Pincode">
+
+<select>
+<option>India</option>
+<option>United States</option>
+<option>United Kingdom</option>
+</select>
+
+</div>
+
+<button onclick="showPayment()">
+Continue To Payment
+</button>
+
+</div>
+
+</section>
+
+<section class="payment" id="payment-section" style="display:none;">
+
+<div class="payment-box">
+
+<h2>
+Payment Details
+</h2>
+
+<div class="payment-methods">
+
+<button onclick="showCardPayment()">
+Card Payment
+</button>
+
+<button onclick="showUpiPayment()">
+UPI Payment
+</button>
+
+</div>
+
+<div id="card-payment">
+
+<div class="shipping-grid">
+
+<input type="text" placeholder="Card Holder Name">
+
+<input type="text" placeholder="Card Number">
+
+<input type="text" placeholder="Expiry Date">
+
+<input type="text" placeholder="CVV">
+
+</div>
+
+<button onclick="placeOrder()">
+Pay Now
+</button>
+
+</div>
+
+<div id="upi-payment" style="display:none;">
+
+<div class="upi-box">
+
+<h3>
+Pay Using UPI
+</h3>
+
+<input type="text" placeholder="Enter UPI ID">
+
+<p class="upi-example">
+Example: name@oksbi
+</p>
+
+<img 
+src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=GLAMORA-UPI"
+class="qr-image"
+>
+
+<button onclick="placeOrder()">
+Verify & Pay
+</button>
+
+</div>
+
+</div>
+
+<p id="order-message"
+style="margin-top:20px;text-align:center;font-size:18px;">
+</p>
+
+</div>
+
+</section>
+
+<section class="signin">
+
+<div class="signin-box">
+
+<h2>
+Sign In
+</h2>
+
+<input type="email" id="email" placeholder="Email Address">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="signIn()">
+Sign In
+</button>
+
+<p id="signin-message" style="margin-top:15px;text-align:center;"></p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 GLAMORA BEAUTY
+</footer>
+
+<script>
+
+const categories=[
+"makeup",
+"skincare",
+"haircare",
+"fragrance",
+"bath"
+];
+
+const images=[
+"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800",
+"https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=800",
+"https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=800",
+"https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800",
+"https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=800"
+];
+
+let products=[];
+
+for(let i=1;i<=50;i++){
+
+products.push({
+
+id:i,
+name:`Luxury Beauty Product ${i}`,
+price:Math.floor(Math.random()*4000)+999,
+category:categories[i%5],
+image:images[i%5]
+
+});
+
+}
+
+let cart=[];
+
+const productsContainer=document.getElementById("products");
+
+function renderProducts(category="all"){
+
+productsContainer.innerHTML="";
+
+let filtered=products;
+
+if(category!=="all"){
+
+filtered=products.filter(product=>product.category===category);
+
+}
+
+filtered.forEach(product=>{
+
+productsContainer.innerHTML += `
+
+<div class="card">
+
+<div class="wishlist">♡</div>
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p>₹${product.price}</p>
+
+<button onclick="addToCart(${product.id})">
+Add To Bag
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function filterProducts(category){
+
+renderProducts(category);
+
+}
+
+function addToCart(id){
+
+const product=products.find(product=>product.id===id);
+
+cart.push(product);
+
+updateCart();
+
+}
+
+function updateCart(){
+
+document.getElementById("cart-count").innerText=cart.length;
+
+let total=0;
+
+const cartItems=document.getElementById("cart-items");
+
+cartItems.innerHTML="";
+
+cart.forEach(item=>{
+
+total += item.price;
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<img src="${item.image}">
+
+<div>
+
+<h4>${item.name}</h4>
+
+<p>₹${item.price}</p>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("cart-total").innerText=total;
+
+}
+
+function openCart(){
+
+document.getElementById("cart-sidebar").style.right="0";
+
+}
+
+function closeCart(){
+
+document.getElementById("cart-sidebar").style.right="-450px";
+
+}
+
+function showPayment(){
+
+document.getElementById("payment-section").style.display="flex";
+
+document.getElementById("payment-section").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function showCardPayment(){
+
+document.getElementById("card-payment").style.display="block";
+
+document.getElementById("upi-payment").style.display="none";
+
+}
+
+function showUpiPayment(){
+
+document.getElementById("upi-payment").style.display="block";
+
+document.getElementById("card-payment").style.display="none";
+
+}
+
+function placeOrder(){
+
+document.getElementById("order-message").innerText=
+"✨ Payment Successful! Your Order Has Been Placed.";
+
+document.getElementById("order-message").style.color=
+"green";
+
+}
+
+function signIn(){
+
+const email=document.getElementById("email").value;
+
+const password=document.getElementById("password").value;
+
+const message=document.getElementById("signin-message");
+
+if(email==="" || password===""){
+
+message.innerText="Please fill all fields";
+message.style.color="red";
+
+}
+
+else{
+
+message.innerText="Successfully Signed In ✨";
+message.style.color="green";
+
+}
+
+}
+
+renderProducts();
+
+</script>
+
+</body>
+</html>
+```
